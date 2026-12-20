@@ -1,11 +1,13 @@
 import http from "node:http";
 import { createApi } from "../app.js";
 import { createStoreFromEnv } from "../repositories/index.js";
+import { seedDemo } from "../services/demo.js";
 import { ensureDemoUsers } from "../services/users.js";
 
 const port = Number(process.env.PORT || 8787);
 const store = await createStoreFromEnv();
 await ensureDemoUsers(store);
+await seedDemo(store, await store.get("users", "usr_admin"));
 const api = createApi(store);
 
 const server = http.createServer(async (req, res) => {

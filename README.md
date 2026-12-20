@@ -47,6 +47,8 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). The root `.env.example` documents local defaults; demo mode does not require AWS credentials. The local API listens on port `8787`, and Vite proxies `/api` to it.
 
+Local startup uses an isolated `apps/api/data/portfolio-demo.json` store and seeds sample inventory and a shelter request. The identity picker lets you preview the Volunteer, Donor, Shelter, and Admin workspaces. This file is ignored by Git, so local demo records are not published.
+
 Run the checks:
 
 ```bash
